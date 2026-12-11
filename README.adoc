@@ -6,7 +6,7 @@
 
 = htmx Select
 
-This library is a {htmx_link} link:https://htmx.org/extensions[extension] that can be used for situations where you need to make a HTTP GET request via a HTML select option's value upon a change and/or blur event. Most browsers don't support this functionality (except Firefox) so, by using this extention, you can enhance the select element to load/render dynamic content for a better user experience.
+This library is a {htmx_link} link:https://htmx.org/extensions[extension] that can be used for situations where you need to make a HTTP GET request via a HTML select option's value upon a change and/or blur event. Most browsers don't support this functionality (except Firefox) so, by using this extension, you can enhance the select element to load/render dynamic content for a better user experience.
 
 toc::[]
 
@@ -34,7 +34,7 @@ To use via the HTML `script` element, add the following to your layout:
 [source,html]
 ----
 <script src="https://unpkg.com/htmx-select@latest"
-        integrity="sha384-+QeEZZpkDxiJ1jsLhYyJq2w2jr7ojtUO0KJlc5mofMDw/GsMSEgmI6XGvTP2VMkC"
+        integrity="sha384-7PtdojYAT9XBCcfQyM7uWWAnNi+VVgu344wQ1OuOhJ9t+4IuYo2jKxoP/hvDMjD2"
         crossorigin="anonymous">
 </script>
 ----
@@ -108,7 +108,7 @@ To use, implement a select element with option values that provide URLs to templ
 
 When selecting a specific version (i.e. 0.0.0 or 0.0.1), this extension will make a HTTP GET request based on the `value` of the option selected. This is made possible via the `data-hx-get` attribute and ensuring each option element has a URI value. That's it!
 
-⚠️ The `data-hx-get` (or `hx-get`) attribute should be an empty string. If a string is provided, it'll be overwritten by the value of the selected option.
+When the `data-hx-get` (or `hx-get`) attribute is empty, the GET request is built from the relative URI of the option's value. Otherwise, when a string is provided, it'll be joined with the option's value to build the full URI.
 
 == Development
 
